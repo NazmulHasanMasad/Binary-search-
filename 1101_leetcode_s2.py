@@ -2,15 +2,18 @@ class Solution:
     def shipWithinDays(self, weights: List[int], days: int) -> int:
         res = max(weights)
         while True:
-            ships = 1
-            cap = res
+            cap=res
+            ships=1
             for w in weights:
-                if cap - w < 0:
+                if cap-w < 0:
                     ships += 1
-                    cap = res
+                    cap=res
                 cap -= w
-
             if ships <= days:
-                return res
+                return res 
+            
+            res +=1
 
-            res += 1
+
+
+       
